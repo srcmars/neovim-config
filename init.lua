@@ -17,8 +17,16 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
-vim.pack.add({ "https://github.com/scottmckendry/cyberdream.nvim" }, { confirm = false })
+vim.pack.add({
+  "https://github.com/scottmckendry/cyberdream.nvim",
+  "https://github.com/nvim-lua/plenary.nvim",
+  "https://github.com/nvim-telescope/telescope.nvim",
+}, { confirm = false })
 vim.cmd.colorscheme("cyberdream-muted")
+
+local telescope = require("telescope.builtin")
+vim.keymap.set("n", "<leader>ff", telescope.find_files, { desc = "Find files" })
+vim.keymap.set("n", "<leader>fg", telescope.live_grep, { desc = "Search file contents" })
 
 vim.lsp.config("clangd", {
   cmd = { "clangd" },

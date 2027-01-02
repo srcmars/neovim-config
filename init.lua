@@ -19,3 +19,16 @@ vim.api.nvim_create_autocmd("FileType", {
 
 vim.pack.add({ "https://github.com/scottmckendry/cyberdream.nvim" }, { confirm = false })
 vim.cmd.colorscheme("cyberdream-muted")
+
+vim.lsp.config("clangd", {
+  cmd = { "clangd" },
+  filetypes = { "c", "cpp" },
+  root_markers = { ".clangd", "compile_commands.json", "compile_flags.txt", ".git" },
+  on_attach = function(client, buffer)
+    vim.lsp.completion.enable(true, client.id, buffer, { autotrigger = true })
+    vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = buffer, desc = "Go to definition" })
+  end,
+})
+if vim.fn.executable("clangd") == 1 then
+  vim.lsp.enable("clangd")
+end

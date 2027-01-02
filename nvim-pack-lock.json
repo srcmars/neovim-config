@@ -1,0 +1,8 @@
+{
+  "plugins": {
+    "cyberdream.nvim": {
+      "rev": "187409f43c0abbdcdc49729d72183719bc64fd98",
+      "src": "https://github.com/scottmckendry/cyberdream.nvim"
+    }
+  }
+}
